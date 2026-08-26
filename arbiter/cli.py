@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import sys
 from .engine import grade_directory
 
 
@@ -23,32 +22,32 @@ def main() -> None:
             "total_files": report.total_files,
             "total_loc": report.total_loc,
             "avg_complexity": report.avg_complexity,
-            "bare_excepts": report.bare_except_count,
-            "type_coverage_pct": report.type_coverage,
-            "findings": report.findings,
+            "findings_count": len(report.findings),
+            "findings": [
+                {"file": f.file_path, "line": f.line, "severity": f.severity, "rule": f.rule_id, "message": f.message}
+                for f in report.findings
+            ],
         }, indent=2))
         return
 
-    # Formatted terminal output
     print(f"""
 =========================================================
   ARBITER CODE EVALUATION REPORT
 =========================================================
-  Target Path:        {args.path}
+  Target Path:        {report.target_path}
   Overall Grade:      [{report.letter_grade}] ({report.score}/100)
   Files Scanned:      {report.total_files}
   Lines of Code:      {report.total_loc} LOC
   Avg Complexity:     {report.avg_complexity}
-  Bare Exceptions:    {report.bare_except_count}
-  Type Coverage:      {report.type_coverage}%
+  Total Findings:     {len(report.findings)}
 =========================================================
 """)
     if report.findings:
-        print("Findings & Recommendations:")
+        print("Findings & Anti-Patterns:")
         for f in report.findings:
-            print(f"  * {f}")
+            print(f"  * [{f.severity}] {f.file_path}:{f.line} ({f.rule_id}) - {f.message}")
     else:
-        print("All code quality & safety invariants passed cleanly!")
+        print("All code quality and safety invariants passed cleanly!")
 
 
 if __name__ == "__main__":

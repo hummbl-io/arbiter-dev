@@ -1,34 +1,30 @@
-"""Tests for arbiter grading engine."""
+"""Tests for Arbiter analyzers and grading engine."""
 
-import os
-import tempfile
-from arbiter import grade_directory, analyze_file
-
-
-def test_clean_code_grade():
-    with tempfile.TemporaryDirectory() as tmpdir:
-        clean_file = os.path.join(tmpdir, "clean.py")
-        with open(clean_file, "w") as f:
-            f.write("""def add(a: int, b: int) -> int:
-    return a + b
-""")
-        report = grade_directory(tmpdir)
-        assert report.total_files == 1
-        assert report.letter_grade == "A"
-        assert report.score >= 90
-        assert report.bare_except_count == 0
+from pathlib import Path
+from arbiter.engine import grade_directory
+from arbiter.analyzers import ExceptSwallowAnalyzer, FileSizeAnalyzer
 
 
-def test_anti_pattern_detection():
-    with tempfile.TemporaryDirectory() as tmpdir:
-        bad_file = os.path.join(tmpdir, "bad.py")
-        with open(bad_file, "w") as f:
-            f.write("""def risky():
+def test_except_swallow_analyzer(tmp_path: Path):
+    bad_file = tmp_path / "swallow.py"
+    bad_file.write_text("""def foo():
     try:
-        x = 1 / 0
-    except:
+        x = 1
+    except Exception:
         pass
 """)
-        report = grade_directory(tmpdir)
-        assert report.bare_except_count == 1
-        assert report.score < 100
+    analyzer = ExceptSwallowAnalyzer()
+    findings = analyzer.analyze_repo(tmp_path)
+    assert len(findings) == 1
+    assert findings[0].rule_id == "SWALLOW-EXCEPT"
+
+
+def test_grade_directory_clean(tmp_path: Path):
+    clean_file = tmp_path / "clean.py"
+    clean_file.write_text("""def add(a: int, b: int) -> int:
+    return a + b
+""")
+    report = grade_directory(tmp_path)
+    assert report.letter_grade == "A"
+    assert report.score == 100
+    assert len(report.findings) == 0
