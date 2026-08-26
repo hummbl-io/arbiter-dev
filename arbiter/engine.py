@@ -54,7 +54,7 @@ def grade_directory(directory: str | Path) -> EvaluationReport:
             for line in source.splitlines():
                 if line.strip() and not line.strip().startswith("#"):
                     total_loc += 1
-        except Exception:
+        except (SyntaxError, OSError, UnicodeDecodeError):
             pass
 
     report.total_files = file_count
