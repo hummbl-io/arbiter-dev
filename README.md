@@ -32,7 +32,7 @@
 
 ```bash
 pip install arbiter
-arbiter grade .
+arbiter .
 ```
 
 ### CLI Output
@@ -42,13 +42,14 @@ arbiter grade .
   ARBITER CODE EVALUATION REPORT
 =========================================================
   Target Path:        .
-  Overall Grade:      [A] (95/100)
-  Files Scanned:      18
-  Lines of Code:      1,420 LOC
-  Avg Complexity:     3.42
-  Bare Exceptions:    0
-  Type Coverage:      94.2%
+  Overall Grade:      [A] (100/100)
+  Files Scanned:      8
+  Lines of Code:      304 LOC
+  Avg Complexity:     6.12
+  Total Findings:     0
 =========================================================
+
+All code quality and safety invariants passed cleanly!
 ```
 
 ---
@@ -69,5 +70,5 @@ arbiter grade .
 ---
 
 <div align="center">
-  <sub>Part of the <a href="https://github.com/hummbl-dev">HUMMBL Developer Ecosystem</a>.</sub>
+  <sub>Part of the <a href="https://github.com/hummbl-dev">HUMMBL Developer Ecosystem</a> &bull; Dual-licensed under <a href="LICENSE-APACHE">Apache 2.0</a> and <a href="LICENSE-MIT">MIT</a>.</sub>
 </div>
