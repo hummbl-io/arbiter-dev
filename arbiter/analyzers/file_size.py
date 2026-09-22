@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+
 from .base import Analyzer, Finding
 
 _HIGH_THRESHOLD = 2000
@@ -35,14 +36,16 @@ class FileSizeAnalyzer(Analyzer):
 
             severity = "HIGH" if loc > _HIGH_THRESHOLD else ("MEDIUM" if loc > _MEDIUM_THRESHOLD else "LOW")
             rel_path = str(py_file.relative_to(repo_path)) if py_file.is_relative_to(repo_path) else str(py_file)
-            findings.append(Finding(
-                file_path=rel_path,
-                line=1,
-                severity=severity,
-                rule_id="DECOMPOSITION-DEBT",
-                message=f"Large file: {loc} effective LOC exceeding threshold",
-                tool="file_size",
-            ))
+            findings.append(
+                Finding(
+                    file_path=rel_path,
+                    line=1,
+                    severity=severity,
+                    rule_id="DECOMPOSITION-DEBT",
+                    message=f"Large file: {loc} effective LOC exceeding threshold",
+                    tool="file_size",
+                )
+            )
 
         return findings
 

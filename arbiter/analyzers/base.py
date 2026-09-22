@@ -10,6 +10,7 @@ from pathlib import Path
 @dataclass(frozen=True, slots=True)
 class Finding:
     """A single quality finding from any analyzer."""
+
     file_path: str
     line: int
     severity: str  # CRITICAL, HIGH, MEDIUM, LOW
@@ -19,9 +20,21 @@ class Finding:
 
 
 DEFAULT_EXCLUDE_PATHS = [
-    "node_modules", "__pycache__", ".venv", "venv", "dist", "build",
-    ".git", ".tox", ".mypy_cache", ".pytest_cache", ".ruff_cache",
-    "vendor", "third_party", "generated", "assets",
+    "node_modules",
+    "__pycache__",
+    ".venv",
+    "venv",
+    "dist",
+    "build",
+    ".git",
+    ".tox",
+    ".mypy_cache",
+    ".pytest_cache",
+    ".ruff_cache",
+    "vendor",
+    "third_party",
+    "generated",
+    "assets",
 ]
 
 
