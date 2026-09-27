@@ -1,8 +1,9 @@
 """Tests for Arbiter analyzers and grading engine."""
 
 from pathlib import Path
-from arbiter.engine import grade_directory
+
 from arbiter.analyzers import ExceptSwallowAnalyzer, FileSizeAnalyzer
+from arbiter.engine import grade_directory
 
 
 def test_except_swallow_analyzer(tmp_path: Path):

@@ -12,9 +12,7 @@ class WorkflowRegressionTests(unittest.TestCase):
         for filename in ["ci.yml"]:
             with self.subTest(workflow=filename):
                 source = (WORKFLOW_DIR / filename).read_text(encoding="utf-8")
-                references = re.findall(
-                    r"^\s*(?:-\s*)?uses:\s*([^\s#]+)", source, re.MULTILINE
-                )
+                references = re.findall(r"^\s*(?:-\s*)?uses:\s*([^\s#]+)", source, re.MULTILINE)
                 self.assertTrue(references)
                 for reference in references:
                     self.assertRegex(reference, r"^[^@]+@[0-9a-f]{40}$")

@@ -6,8 +6,16 @@ import ast
 import os
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, List
-from .analyzers import Analyzer, Finding, ExceptSwallowAnalyzer, FileSizeAnalyzer
+
+from .analyzers import (
+    Analyzer,
+    ExceptSwallowAnalyzer,
+    FileSizeAnalyzer,
+    Finding,
+    GoErrDiscardAnalyzer,
+    RustUnwrapAnalyzer,
+    TsCatchSwallowAnalyzer,
+)
 
 
 @dataclass
@@ -16,7 +24,7 @@ class EvaluationReport:
     total_files: int = 0
     total_loc: int = 0
     avg_complexity: float = 0.0
-    findings: List[Finding] = field(default_factory=list)
+    findings: list[Finding] = field(default_factory=list)
     score: int = 100
     letter_grade: str = "A"
 
@@ -26,12 +34,15 @@ def grade_directory(directory: str | Path) -> EvaluationReport:
     p = Path(directory)
     report = EvaluationReport(target_path=str(p))
 
-    analyzers: List[Analyzer] = [
+    analyzers: list[Analyzer] = [
         ExceptSwallowAnalyzer(),
         FileSizeAnalyzer(),
+        TsCatchSwallowAnalyzer(),
+        RustUnwrapAnalyzer(),
+        GoErrDiscardAnalyzer(),
     ]
 
-    all_findings: List[Finding] = []
+    all_findings: list[Finding] = []
     for a in analyzers:
         all_findings.extend(a.analyze_repo(p))
 

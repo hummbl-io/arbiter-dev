@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ast
 from pathlib import Path
+
 from .base import Analyzer, Finding
 
 _MAX_FILE_BYTES = 1_048_576
@@ -48,14 +49,16 @@ class ExceptSwallowAnalyzer(Analyzer):
                 continue
             if self._is_silent_body(node):
                 severity = "HIGH" if isinstance(node.type, ast.Name) and node.type.id == "BaseException" else "MEDIUM"
-                findings.append(Finding(
-                    file_path=rel_path,
-                    line=node.lineno,
-                    severity=severity,
-                    rule_id="SWALLOW-EXCEPT",
-                    message="Broad exception catch silently swallowing error (anti-pattern)",
-                    tool="except_swallow",
-                ))
+                findings.append(
+                    Finding(
+                        file_path=rel_path,
+                        line=node.lineno,
+                        severity=severity,
+                        rule_id="SWALLOW-EXCEPT",
+                        message="Broad exception catch silently swallowing error (anti-pattern)",
+                        tool="except_swallow",
+                    )
+                )
 
         return findings
 
