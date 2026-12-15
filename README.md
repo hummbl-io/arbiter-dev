@@ -72,3 +72,7 @@ All code quality and safety invariants passed cleanly!
 <div align="center">
   <sub>Part of the <a href="https://github.com/hummbl-dev">HUMMBL Developer Ecosystem</a> &bull; Dual-licensed under <a href="LICENSE-APACHE">Apache 2.0</a> and <a href="LICENSE-MIT">MIT</a>.</sub>
 </div>
+
+## License
+
+Dual-licensed MIT OR Apache-2.0 — see [LICENSE](LICENSE), [LICENSE-MIT](LICENSE-MIT), and [LICENSE-APACHE](LICENSE-APACHE).
